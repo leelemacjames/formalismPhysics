@@ -99,7 +99,7 @@
     font-style: italic;
     font-size: 1.15rem;
     color: var(--text-dim);
-    max-width: 580px;
+    max-width: 620px;
     margin: 0 auto 1.5rem;
     opacity: 0;
     animation: fadeUp 0.8s 0.6s forwards;
@@ -128,7 +128,7 @@
     padding: 3rem 1.5rem 5rem;
   }
 
-  p { margin-bottom: 1.3rem; }
+  p { margin-bottom: 1.25rem; }
 
   h2 {
     font-family: var(--serif);
@@ -143,11 +143,20 @@
 
   h3 {
     font-family: var(--serif);
-    font-size: 1.35rem;
+    font-size: 1.32rem;
     font-weight: 600;
     color: var(--accent);
-    margin: 2.5rem 0 0.8rem;
+    margin: 2.2rem 0 0.8rem;
     line-height: 1.3;
+  }
+
+  h4 {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
   }
 
   a { color: var(--blue); text-decoration: none; }
@@ -169,6 +178,7 @@
     color: var(--text-bright);
     line-height: 1.7;
   }
+
   blockquote .bq-attr {
     display: block;
     margin-top: 0.8rem;
@@ -182,7 +192,15 @@
   ul, ol {
     margin: 1rem 0 1.3rem 1.5rem;
   }
+
   li { margin-bottom: 0.45rem; }
+
+  .katex-display {
+    margin: 1.5rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.5rem 0;
+  }
 
   code {
     font-family: var(--mono);
@@ -191,13 +209,6 @@
     color: var(--accent);
     padding: 0.15em 0.45em;
     border-radius: 3px;
-  }
-
-  .katex-display {
-    margin: 1.5rem 0;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 0.5rem 0;
   }
 
   .callout, .reader-guide, .offramp, .advanced-note {
@@ -252,6 +263,7 @@
     border: 1px solid var(--border);
     border-radius: 6px;
   }
+
   .toc-title {
     font-family: var(--mono);
     font-size: 0.72rem;
@@ -260,17 +272,20 @@
     color: var(--accent);
     margin-bottom: 1rem;
   }
+
   .toc ol {
     list-style: none;
     margin: 0;
     padding: 0;
     counter-reset: toc-counter;
   }
+
   .toc li {
     counter-increment: toc-counter;
     margin-bottom: 0.5rem;
     font-size: 0.92rem;
   }
+
   .toc li::before {
     content: counter(toc-counter, decimal-leading-zero);
     font-family: var(--mono);
@@ -278,11 +293,36 @@
     color: var(--accent);
     margin-right: 0.8rem;
   }
+
   .toc a {
     color: var(--text);
     transition: color 0.2s;
   }
+
   .toc a:hover { color: var(--accent); text-decoration: none; }
+
+  .example-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1.6rem 0;
+  }
+
+  .example-card {
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem 1.1rem;
+  }
+
+  .example-card h4 {
+    margin-bottom: 0.65rem;
+  }
+
+  .example-card p {
+    margin-bottom: 0;
+    font-size: 0.94rem;
+  }
 
   .structure-grid {
     display: grid;
@@ -296,15 +336,6 @@
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 1.1rem 1.25rem;
-  }
-
-  .structure-card h4 {
-    font-family: var(--mono);
-    font-size: 0.76rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.75rem;
   }
 
   .structure-card p {
@@ -331,14 +362,19 @@
     color: var(--text-dim);
     line-height: 1.8;
   }
+
   footer a { color: var(--accent); }
+
+  @media (max-width: 760px) {
+    .example-grid { grid-template-columns: 1fr; }
+    .structure-grid { grid-template-columns: 1fr; }
+  }
 
   @media (max-width: 650px) {
     body { font-size: 16px; }
     main { padding: 2rem 1rem 3rem; }
     blockquote { padding: 1rem 1.2rem; }
     .hero { padding: 4rem 1.2rem 3rem; }
-    .structure-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -347,7 +383,7 @@
 <header class="hero">
   <div class="hero-label">McMurmerings — Metaphysics</div>
   <h1>Elements of Subjective Formalism</h1>
-  <div class="subtitle">On observation, convention, geometry, and what relativity changed</div>
+  <div class="subtitle">On measurement, geometry, and why a theory contains both observations and choices of description</div>
   <div class="meta">Lee McCulloch-James &middot; 8 Jun 2019</div>
 </header>
 
@@ -355,7 +391,7 @@
 
 <div class="reader-guide">
   <div class="reader-guide-title">Reader guide</div>
-  <p>This essay is designed to be read at different depths.</p>
+  <p>This essay is designed to climb gently.</p>
   <ul>
     <li><strong>Year 10 / Year 11:</strong> sections 1&ndash;4</li>
     <li><strong>Diploma / IB / A-level:</strong> continue to sections 5&ndash;8</li>
@@ -366,12 +402,13 @@
 <nav class="toc">
   <div class="toc-title">Contents</div>
   <ol>
-    <li><a href="#seen-assumed">Why science separates what is seen from what is assumed</a></li>
-    <li><a href="#kant-lp">From Kant to Logical Positivism</a></li>
+    <li><a href="#measuring">Measuring is touching</a></li>
+    <li><a href="#examples">Examples, counter-examples, and non-examples</a></li>
+    <li><a href="#observed-added">What is observed and what is added</a></li>
+    <li><a href="#philosophers-split">How philosophers described this split</a></li>
     <li><a href="#newton">Newton’s world: what was thought absolute</a></li>
     <li><a href="#sr">Einstein’s first move: no absolute rest</a></li>
     <li><a href="#gr">Einstein’s second move: gravity and geometry</a></li>
-    <li><a href="#offramp-relativity">Off-ramp: what relativity really changed</a></li>
     <li><a href="#objective-geometry">What is objective in a geometrical theory?</a></li>
     <li><a href="#klein">Klein’s ladder of structures</a></li>
     <li><a href="#coordinates">Why coordinates can be arbitrary without reality being arbitrary</a></li>
@@ -382,43 +419,103 @@
   </ol>
 </nav>
 
-<section id="seen-assumed">
-  <h2>Why science separates what is seen from what is assumed</h2>
+<section id="measuring">
+  <h2>Measuring is touching</h2>
 
-  <p>A scientific theory does two jobs at once. It tells us what we observe, but it also gives us a framework for organising those observations. The trouble is that these two jobs are easy to confuse.</p>
+  <p>We often speak as though measurement simply reveals what was already there. But measurement usually involves an exchange.</p>
 
-  <p>We may begin with clocks, rods, trajectories, light signals and measurements, and then quietly slip into talking about invisible structures as though they were directly given. Much of modern philosophy of science can be read as an attempt to keep those two levels apart: what is observed, and what is added in order to describe, predict and unify what is observed.</p>
+  <ul>
+    <li>A thermometer must take in some heat before it can register temperature.</li>
+    <li>A light meter must intercept some photons before it can register brightness.</li>
+    <li>An object feels cold because heat flows from your warmer hand into it.</li>
+    <li>A voltmeter changes a circuit slightly just by being connected to it.</li>
+  </ul>
 
-  <p>That tension matters especially when a theory talks about space, time and motion. Are these things directly discovered, or are some of them part of the conceptual scaffolding by which discoveries are made intelligible?</p>
+  <p>So the observer and the object are not cleanly separated. To measure something is already to interact with it.</p>
 
   <div class="callout">
-    <div class="callout-title">Starting point</div>
-    Science does not only record facts. It also chooses ways of organising facts.
+    <div class="callout-title">Simple idea</div>
+    Measurement is not passive. It usually involves some transfer: of heat, light, force, charge, or time.
   </div>
 </section>
 
 <hr class="divider">
 
-<section id="kant-lp">
-  <h2>From Kant to Logical Positivism</h2>
+<section id="examples">
+  <h2>Examples, counter-examples, and non-examples</h2>
 
-  <p>Kant held that knowledge has both <em>content</em> and <em>form</em>. Content comes from experience. Form comes from the structures through which the mind organises that experience.</p>
+  <p>It helps to sort cases carefully.</p>
 
-  <p>Later thinkers, including Hume, Mach and the Logical Positivists, sharpened suspicion toward claims that seemed to go beyond observation. They wanted science to distinguish more carefully between factual statements and the definitions, conventions or frameworks used to organise those facts.</p>
+  <div class="example-grid">
+    <div class="example-card">
+      <h4>Example</h4>
+      <p>A thermometer in warm water changes its own temperature and only then gives a reading.</p>
+    </div>
+    <div class="example-card">
+      <h4>Counter-example</h4>
+      <p>If the thermometer exchanged no heat with the water at all, it could never show the temperature.</p>
+    </div>
+    <div class="example-card">
+      <h4>Non-example</h4>
+      <p>A reading is not the same thing as “temperature in itself without any contact”. It is produced by interaction.</p>
+    </div>
+  </div>
 
-  <p>For Kant, some formal elements of knowledge had a special necessity. They were not mere conveniences. For many Logical Positivists, by contrast, formal elements looked more like conventions: useful, perhaps indispensable, but not sacred.</p>
+  <p>The same lesson appears elsewhere. A light meter measures only by catching some of the light. A ruler must be placed somewhere. A stopwatch must begin at some chosen instant. Even a graph origin is not just a floating mark on paper.</p>
+
+  <p>When we write \((0,0)\), we often really mean something operational such as \((0\text{ s},0\text{ m})\), with a stopwatch and a ruler fixed at a chosen place, or \((0\text{ J},0\text{ K})\), with a joulemeter and thermometer anchored to a setup. The labels belong to an arrangement of instruments.</p>
+
+  <div class="callout">
+    <div class="callout-title">Operational anchor</div>
+    <p>Coordinates are not free-floating things. They are usually tied to a chosen measuring setup.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="observed-added">
+  <h2>What is observed and what is added</h2>
+
+  <p>Once we notice this, a useful question appears.</p>
+
+  <p>Which part of science comes from what the world does to us, and which part comes from the way we choose to describe it?</p>
+
+  <p>For example:</p>
+
+  <ul>
+    <li>The pointer moving on a dial is observed.</li>
+    <li>The numbers on the dial belong to a measuring system.</li>
+    <li>The event is real.</li>
+    <li>The origin chosen on a graph is chosen.</li>
+    <li>The units are chosen.</li>
+    <li>The coordinate labels belong to a framework.</li>
+  </ul>
+
+  <p>This does not make science unreal. It just means that a theory contains both <em>what is registered</em> and <em>the scheme used to organise what is registered</em>.</p>
+
+  <div class="offramp">
+    <div class="offramp-title">Off-ramp A</div>
+    <p>You can stop here and keep the main idea. Measurement always involves interaction, and science includes both observations and the frameworks used to organise them.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="philosophers-split">
+  <h2>How philosophers described this split</h2>
+
+  <p>Philosophers later gave names to this distinction. Kant spoke of the difference between the <em>content</em> of experience and the <em>form</em> through which we organise it.</p>
+
+  <p>Later thinkers, including Hume, Mach and the Logical Positivists, became especially suspicious of claims that seemed to go beyond observation. They wanted science to separate, as clearly as possible, statements about what is measured from the conventions, definitions and frameworks used to describe those measurements.</p>
+
+  <p>For Kant, some formal elements of knowledge had a deep necessity. For many Logical Positivists, by contrast, formal elements looked more like conventions: useful and powerful, but not guaranteed to be built into reality in one unique way.</p>
 
   <blockquote>
     [Of the Principle of Inertia], in being confirmed in some particular cases, [it] may be extended fearlessly to the most general cases [and so] can neither be confirmed nor contradicted by experiment.
     <span class="bq-attr">Henri Poincaré, <em>Science and Hypothesis</em></span>
   </blockquote>
 
-  <p>Poincaré’s remark points toward a central issue. Some principles seem to function less like ordinary empirical discoveries and more like organising rules that shape what counts as a meaningful physical description at all.</p>
-
-  <div class="offramp">
-    <div class="offramp-title">Off-ramp A</div>
-    <p>You can stop here and keep the philosophical core. Science may distinguish between what is observed and the frameworks used to organise what is observed. Some formal elements may be better treated as choices of description than as things directly read off reality.</p>
-  </div>
+  <p>Poincaré’s point is that some principles work less like isolated facts and more like rules that help organise physical description itself.</p>
 </section>
 
 <hr class="divider">
@@ -426,25 +523,25 @@
 <section id="newton">
   <h2>Newton’s world: what was thought absolute</h2>
 
-  <p>In Newtonian mechanics, the world appears to have a firm stage. Bodies move, but space itself seems fixed. Rest, position, velocity and acceleration are all described against this background.</p>
+  <p>In Newtonian mechanics, the world seems to have a fixed stage. Bodies move, but space itself appears to stand still in the background. Rest, position, velocity and acceleration are all described against this hidden frame.</p>
 
-  <p>Yet even here there is an asymmetry. Absolute position and absolute velocity are difficult to detect directly. But absolute acceleration and rotation seem to leave marks on bodies. A spinning bucket, for example, does not merely look different from one point of view; it behaves differently. Centrifugal effects seem to tell us that some forms of motion matter physically.</p>
+  <p>Yet even here there is an asymmetry. Absolute position and absolute velocity are difficult to detect directly. But absolute acceleration and rotation seem to leave marks on bodies. A spinning object bulges. A rotating bucket forms a curved surface. Some kinds of motion appear to matter physically more than others.</p>
 
-  <p>This creates a problem. If all inertial frames yield the same equations of motion, then Newton’s laws do not tell us which inertial frame we are “really” in. We can write the Galilean transformation as</p>
+  <p>This creates a philosophical tension. If all inertial frames yield the same equations of motion, then Newton’s laws do not tell us which inertial frame we are “really” in. Under the Galilean transformation</p>
 
   $$
   x' = x - vt
   $$
 
-  <p>and the basic form of the equations survives. That is powerful, but also philosophically awkward. The laws work equally well in many frames, so what becomes of the idea of one uniquely privileged standpoint?</p>
+  <p>the basic form of the laws survives. That is mathematically elegant, but it also means one privileged state of rest is hard to identify.</p>
 
-  <p>Newton’s law</p>
+  <p>Newton’s famous law</p>
 
   $$
-  \mathbf{F} = m\mathbf{a}
+  \mathbf{F}=m\mathbf{a}
   $$
 
-  <p>therefore cuts two ways. It seems to suggest an absolute notion of acceleration, but it also reveals how difficult it is to identify any absolute state of rest or absolute velocity.</p>
+  <p>therefore cuts two ways. It weakens the case for absolute position and velocity, but it seems still to preserve a special status for acceleration.</p>
 </section>
 
 <hr class="divider">
@@ -452,16 +549,21 @@
 <section id="sr">
   <h2>Einstein’s first move: no absolute rest</h2>
 
-  <p>Einstein’s Special Relativity took aim at some of the old Newtonian absolutes. It rejected the idea that there is a physically meaningful absolute rest frame or absolute velocity. Systems moving uniformly relative to one another are to be treated as equivalent.</p>
+  <p>Einstein’s Special Relativity took aim at some of the old Newtonian absolutes. It rejected the idea that there is a physically meaningful absolute rest frame or absolute uniform velocity. Systems moving steadily relative to one another are to be treated as equivalent.</p>
 
   <blockquote>
     The observable phenomena here depends on only the relative motion of the conductor and the magnet, whereas the customary view draws a sharp distinction between the two cases in which one or the other of the two bodies is in motion.
     <span class="bq-attr">Albert Einstein, <em>On the Electrodynamics of Moving Bodies</em></span>
   </blockquote>
 
-  <p>Einstein’s complaint was simple but devastating. If the observable outcome depends only on relative motion, then a theory that treats one body as “really moving” and the other as “really at rest” is adding a distinction not demanded by experience.</p>
+  <p>Einstein’s complaint was direct. If the observable outcome depends only on relative motion, then a theory that insists one object is “really moving” and the other is “really at rest” is adding a distinction not demanded by experiment.</p>
 
-  <p>Special Relativity therefore removes absolute rest and absolute uniform motion from physics. But it does not remove everything. Accelerated motion still has a special status. So the old asymmetry is reduced, not erased.</p>
+  <p>Special Relativity therefore removes absolute rest and absolute uniform motion. But it does not remove everything. Accelerated motion still seems to have a special physical status.</p>
+
+  <div class="offramp">
+    <div class="offramp-title">Off-ramp B</div>
+    <p>You can stop here and keep the relativity core. Special Relativity removes absolute rest and absolute uniform velocity, but not every difference between kinds of motion disappears.</p>
+  </div>
 </section>
 
 <hr class="divider">
@@ -471,24 +573,11 @@
 
   <p>General Relativity goes further. Instead of treating gravity as an ordinary force acting in a fixed background space, it ties gravitation to the geometry of spacetime itself.</p>
 
-  <p>The arena is no longer Newton’s rigid stage. It is a Riemannian, or more precisely pseudo-Riemannian, manifold in which the geometry is dynamical. Space and time are not merely where events happen; their structure is part of the physical story.</p>
+  <p>The arena is no longer Newton’s rigid stage. It is a Riemannian, more precisely pseudo-Riemannian, manifold in which geometry is dynamical. Space and time are not merely where events happen. Their structure is part of the physical story.</p>
 
-  <p>The principle of equivalence plays a central role here. Locally, the effects of gravitation can be transformed away in a freely falling frame. This is one reason General Relativity seems, at first glance, deeply sympathetic to the Logical Positivist dislike of unobservable absolute structures.</p>
+  <p>The principle of equivalence is central here. Locally, the effects of gravitation can be transformed away in a freely falling frame. This makes General Relativity seem friendly to the empiricist dislike of unobservable absolute structures such as absolute rest and absolute simultaneity.</p>
 
-  <p>And yet the story is not quite so simple. General Relativity removes some non-observable metaphysical notions, such as absolute simultaneity and absolute rest, but it does not abolish all distinctions between inertial and non-inertial motion. It relocates them within a richer geometrical picture.</p>
-</section>
-
-<hr class="divider">
-
-<section id="offramp-relativity">
-  <h2>Off-ramp: what relativity really changed</h2>
-
-  <div class="offramp">
-    <div class="offramp-title">Off-ramp B</div>
-    <p>You can stop here and keep the relativity core. Special Relativity removes absolute rest and absolute velocity. General Relativity goes further by tying gravity to geometry, but it does not make every distinction between kinds of motion disappear.</p>
-  </div>
-
-  <p>The important change is not that “everything became relative” in the everyday sense. Rather, the deep change is that some structures once thought fixed and objective are now treated as dependent on the formal framework of description, while objectivity shifts toward what remains invariant across admissible descriptions.</p>
+  <p>And yet the story is not that everything simply becomes relative. General Relativity removes some non-observable metaphysical notions, but it does not abolish all distinctions between inertial and non-inertial motion. It relocates them inside a richer geometrical picture.</p>
 </section>
 
 <hr class="divider">
@@ -498,13 +587,18 @@
 
   <p>Once geometry becomes part of physics, a new question appears. If different coordinate systems can be used, what remains objective?</p>
 
-  <p>The natural answer is: not the coordinate labels themselves, but the features that remain unchanged when we transform between admissible descriptions. Objectivity shifts from a preferred picture to what survives across pictures.</p>
+  <p>The natural answer is: not the coordinate labels themselves, but the features that remain unchanged when we transform between admissible descriptions. Objectivity shifts from one preferred picture to what survives across many pictures.</p>
 
-  <p>This is where the essay’s title begins to make sense. The <em>formalism</em> may be partly chosen, but not everything inside it is arbitrary. What matters physically is the invariant content carried through those choices.</p>
+  <p>This is the key move. A theory may allow freedom in presentation without collapsing into arbitrariness. The formal dress may vary; the invariant content does not.</p>
 
   <div class="callout">
     <div class="callout-title">Key idea</div>
-    In modern geometry-based physics, coordinates may be conventional while invariants are objective.
+    Coordinates may be chosen. Invariants are what the theory treats as physically objective.
+  </div>
+
+  <div class="offramp">
+    <div class="offramp-title">Off-ramp C</div>
+    <p>You can stop here and keep the geometrical core. In modern physics, description may vary from frame to frame, while the objective content lies in what remains unchanged across the allowed descriptions.</p>
   </div>
 </section>
 
@@ -513,35 +607,30 @@
 <section id="klein">
   <h2>Klein’s ladder of structures</h2>
 
-  <p>Felix Klein encouraged mathematicians to understand geometries through the transformations that preserve their essential features. Instead of asking only “What shape is space?”, we may ask “What counts as the same under a given class of transformations?”</p>
+  <p>Felix Klein encouraged mathematicians to understand geometries through the transformations that preserve their essential features. Instead of asking only “What is the shape of space?”, we may ask “What counts as the same under a given class of transformations?”</p>
 
-  <p>That gives us a hierarchy of structures. Each preserves less or more.</p>
+  <p>That gives us a useful hierarchy.</p>
 
   <div class="structure-grid">
     <div class="structure-card">
       <h4>Metric structure</h4>
-      <p>A metric tensor \(g\) preserves lengths and angles in the strictest sense. It allows us to speak of interval length, curvature, and whether the angles in a triangle behave as Euclidean geometry suggests.</p>
+      <p>A metric tensor \(g\) preserves lengths and angles in the strongest sense. It lets us speak about interval length, curvature, and whether triangles behave in Euclidean or non-Euclidean ways.</p>
     </div>
     <div class="structure-card">
       <h4>Affine structure</h4>
-      <p>Affine structure preserves straightness and parallel transport more generally than metric structure. Roughly, it keeps track of which curves count as straight, even when exact lengths are ignored.</p>
+      <p>Affine structure preserves straightness more generally than metric structure. It keeps track of what counts as a straight path even when exact lengths are ignored.</p>
     </div>
     <div class="structure-card">
       <h4>Conformal structure</h4>
-      <p>Conformal structure preserves angles but not necessarily lengths. Two metrics related by a scale factor may differ in size while still agreeing on angle relations.</p>
+      <p>Conformal structure preserves angles but not necessarily lengths. Two geometries may differ by an overall scale factor and still agree on angle relations.</p>
     </div>
     <div class="structure-card">
       <h4>Topological structure</h4>
-      <p>At the broadest level, topology preserves only continuity, connectedness and nearness. Coincidence and neighbourhood survive, even when length and angle do not.</p>
+      <p>At the broadest level, topology preserves continuity, connectedness and nearness. Coincidence and neighbourhood survive even when length and angle do not.</p>
     </div>
   </div>
 
-  <p>In this light, a geometry is not just a picture. It is a rule about what transformations we allow and what features endure under them.</p>
-
-  <div class="offramp">
-    <div class="offramp-title">Off-ramp C</div>
-    <p>You can stop here and keep the geometrical core. Coordinates may be chosen freely, but not everything is arbitrary. What is objective is the invariant structure preserved across admissible descriptions.</p>
-  </div>
+  <p>On this view, a geometry is not just a picture. It is a rule about which transformations we allow and what features endure under them.</p>
 </section>
 
 <hr class="divider">
@@ -549,17 +638,15 @@
 <section id="coordinates">
   <h2>Why coordinates can be arbitrary without reality being arbitrary</h2>
 
-  <p>General Relativity allows a very broad freedom in coordinate choice. This can seem alarming at first. If one may choose coordinates “arbitrarily,” does that mean physical reality is subjective or conventional all the way down?</p>
+  <p>General Relativity allows a broad freedom in coordinate choice. At first this can seem alarming. If one may choose coordinates “arbitrarily,” does that make physical reality arbitrary too?</p>
 
   <p>No. What is arbitrary is the local descriptive scheme, not the invariant relations among events. A manifold may admit many coordinate charts, but the physically meaningful content lies in what is preserved across them.</p>
 
-  <p>That is why one can say, with only slight exaggeration, that the objective content of General Relativity is not any one coordinate grid but the invariant class of admissible coordinate descriptions and the structures they preserve.</p>
-
-  <p>This yields a striking reversal of the Kantian picture. For Kant, formal elements of knowledge were among the most stable and objective. In General Relativity, by contrast, some of the formal elements seem flexible, local and chosen, while objectivity migrates to the invariants that remain when those choices vary.</p>
+  <p>This gives a striking twist to older philosophy. For Kant, formal elements of knowledge were among the most stable and objective parts of the picture. In General Relativity, some formal elements seem flexible and chosen, while objectivity migrates to the invariants that remain when those choices vary.</p>
 
   <div class="advanced-note">
     <div class="advanced-title">Advanced note</div>
-    <p>This is one way to understand the phrase <em>subjective formalism</em>: the formal presentation may vary with admissible choices, but the theory’s physical content is carried by invariant relations rather than by any single formal dress.</p>
+    <p>This is one way to understand the phrase <em>subjective formalism</em>: the formal presentation may vary with admissible choices, but the physical content is carried by invariant relations rather than by any one formal representation.</p>
   </div>
 </section>
 
@@ -568,20 +655,20 @@
 <section id="mach">
   <h2>Mach, acceleration, and what relativity did not abolish</h2>
 
-  <p>Mach’s challenge to Newton was that inertial effects, such as centrifugal distortion, should perhaps not be explained by rotation relative to absolute space, but by rotation relative to the total matter distribution of the universe.</p>
+  <p>Mach challenged Newton by suggesting that inertial effects, such as centrifugal distortion, should perhaps not be explained by rotation relative to absolute space, but by rotation relative to the total matter distribution of the universe.</p>
 
-  <p>That thought remains philosophically potent because it highlights a limit in simple slogans about relativity. Not every kind of motion becomes equally meaningless. Acceleration and rotation still seem to matter physically.</p>
+  <p>That challenge remains philosophically powerful because it exposes a limit in simple slogans about relativity. Not every kind of motion becomes equally meaningless. Acceleration and rotation still seem to matter physically.</p>
 
-  <p>If the acceleration \(\mathbf{a}\) in Newton’s law is interpreted as merely relative acceleration between bodies, then extra terms appear whenever the frame is non-inertial: centrifugal and Coriolis effects, for example. This suggests that not all reference frames are on an equal footing in the same way.</p>
+  <p>If the acceleration \(\mathbf{a}\) in Newton’s law is interpreted as merely relative acceleration between bodies, then extra terms appear whenever the frame is non-inertial: centrifugal and Coriolis effects, for example. So not all frames are on the same footing in the same way.</p>
 
-  <p>So we may summarise the older absolutist picture like this:</p>
+  <p>We may therefore summarise the older absolutist picture like this:</p>
 
   <ul>
-    <li><strong>Absolute position and absolute velocity:</strong> hard to defend physically.</li>
+    <li><strong>Absolute position and absolute velocity:</strong> difficult to defend physically.</li>
     <li><strong>Absolute acceleration and rotation:</strong> harder to dismiss, because they seem tied to observable effects.</li>
   </ul>
 
-  <p>General Relativity softens but does not simply erase this issue. It replaces the old flat-space distinction with a more subtle interplay between local inertial structure and general curved spacetime structure.</p>
+  <p>General Relativity softens but does not simply erase this issue. It replaces the old flat-space distinction with a subtler interplay between local inertial structure and curved spacetime structure.</p>
 </section>
 
 <hr class="divider">
@@ -591,16 +678,16 @@
 
   <p>Poincaré pushed the conventionalist line further. He argued that geometry may not be uniquely forced upon us by experience. Different geometrical descriptions may be empirically equivalent provided the rest of the theory is adjusted accordingly.</p>
 
-  <p>His famous style of argument compares two possible world pictures:</p>
+  <p>His well-known style of argument compares two possible world pictures:</p>
 
   <ol class="numbered-thesis">
     <li>A finite Euclidean world in which physical forces distort rods and clocks.</li>
-    <li>An infinite non-Euclidean world in which there is no such distorting force, because the geometry itself absorbs the effect.</li>
+    <li>An infinite non-Euclidean world in which there is no distorting force, because the geometry itself absorbs the effect.</li>
   </ol>
 
-  <p>If both descriptions save the phenomena, then the choice between them may appear to be one of convenience rather than discovery of one uniquely compulsory geometry.</p>
+  <p>If both descriptions save the phenomena, then the choice between them may look like one of convenience rather than the discovery of one uniquely compulsory geometry.</p>
 
-  <p>That thought carries over into gravitation. One may describe gravity in two broad ways:</p>
+  <p>This thought carries over into gravitation. One may describe gravity in two broad ways:</p>
 
   <ul>
     <li>as motion in a flat spacetime disturbed by a genuine gravitational force, or</li>
@@ -612,9 +699,9 @@
     <span class="bq-attr">Poincaré summarising Hamilton’s principle</span>
   </blockquote>
 
-  <p>Einstein effectively “geometrises” this style of reasoning. In General Relativity, free particles follow geodesics: not because a force pushes them off an otherwise straight path, but because the geometrical structure defines what counts as free motion in the first place.</p>
+  <p>Einstein effectively geometrises this style of reasoning. In General Relativity, free particles follow geodesics: not because a force pushes them away from a straight path in fixed space, but because geometry itself defines what counts as free motion.</p>
 
-  <p>Still, Poincaré’s challenge remains. Geometry may be less a matter of direct revelation than of the scale, convenience and explanatory economy with which we choose to describe the world.</p>
+  <p>Still, Poincaré’s challenge remains. Geometry may be less a matter of direct revelation than of convenience, scale and explanatory economy.</p>
 </section>
 
 <hr class="divider">
@@ -630,13 +717,14 @@
 
   <p>That is why the phrase <em>subjective formalism</em> is useful. It does not mean that reality is private, whimsical or merely mental. It means that some of the formal means by which reality is represented are chosen, conventional or framework-relative, while the objective core lies in invariant relations preserved across those formal choices.</p>
 
-  <p>One could summarise the essay’s main claims as follows:</p>
+  <p>One can summarise the main claims as follows:</p>
 
   <ol class="numbered-thesis">
-    <li>Relativity weakens the older idea that one fixed formal framework is given a priori as the unique structure of physical knowledge.</li>
+    <li>Measurement already involves interaction, so observer and object are not wholly detached in practice.</li>
+    <li>A scientific theory contains both what is registered and the framework used to organise what is registered.</li>
+    <li>Relativity weakens the older idea that one fixed formal framework is uniquely built into physical knowledge.</li>
     <li>General Relativity allows wide coordinate freedom without collapsing into subjectivism, because its objective content lies in invariants.</li>
-    <li>Poincaré, Mach and later critics help reveal that geometrical description often contains an element of choice, convenience and scale dependence.</li>
-    <li>Modern physical objectivity is therefore less about one privileged representation and more about what survives across representations.</li>
+    <li>Poincaré, Mach and related critics show that geometrical description often contains an element of choice, convenience and scale dependence.</li>
   </ol>
 
   <p>In that sense, General Relativity offers a twist on Kantian formalism. The formal elements of knowledge are no longer the most rigid part of the picture. They are, to a notable extent, flexible. What is most stable is not the formal surface, but the invariant structure beneath its many admissible expressions.</p>
