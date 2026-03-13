@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elements of Subjective Formalism — McMurmerings</title>
+
+<!-- KaTeX -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ]
+  });"></script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0e1117;
+    --bg-raised: #151920;
+    --bg-inset: #0a0d12;
+    --text: #c8cdd5;
+    --text-dim: #7a8394;
+    --text-bright: #e8ecf2;
+    --accent: #d4a853;
+    --accent-dim: rgba(212, 168, 83, 0.15);
+    --accent-glow: rgba(212, 168, 83, 0.06);
+    --blue: #5b8fd4;
+    --blue-dim: rgba(91, 143, 212, 0.12);
+    --green: #7fbf7f;
+    --red: #c76a6a;
+    --border: rgba(200, 205, 213, 0.08);
+    --border-accent: rgba(212, 168, 83, 0.25);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'IBM Plex Sans', -apple-system, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --max-w: 760px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.75;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hero {
+    position: relative;
+    padding: 6rem 2rem 4rem;
+    text-align: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, var(--accent-glow), transparent),
+      radial-gradient(ellipse 40% 60% at 20% 80%, var(--blue-dim), transparent);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5.5vw, 3.6rem);
+    font-weight: 500;
+    color: var(--text-bright);
+    line-height: 1.15;
+    max-width: 760px;
+    margin: 0 auto 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero .subtitle {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--text-dim);
+    max-width: 580px;
+    margin: 0 auto 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero .meta {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .hero .meta a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  p { margin-bottom: 1.3rem; }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: var(--text-bright);
+    margin: 3.5rem 0 1rem;
+    line-height: 1.25;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border-accent);
+  }
+
+  h3 {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 2.5rem 0 0.8rem;
+    line-height: 1.3;
+  }
+
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  strong { color: var(--text-bright); font-weight: 600; }
+  em { font-style: italic; color: var(--text-bright); }
+
+  blockquote {
+    position: relative;
+    margin: 2rem 0;
+    padding: 1.5rem 1.8rem;
+    background: var(--bg-raised);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--text-bright);
+    line-height: 1.7;
+  }
+  blockquote .bq-attr {
+    display: block;
+    margin-top: 0.8rem;
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  ul, ol {
+    margin: 1rem 0 1.3rem 1.5rem;
+  }
+  li { margin-bottom: 0.45rem; }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--bg-raised);
+    color: var(--accent);
+    padding: 0.15em 0.45em;
+    border-radius: 3px;
+  }
+
+  .katex-display {
+    margin: 1.5rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.5rem 0;
+  }
+
+  .callout, .reader-guide, .offramp, .advanced-note {
+    margin: 2rem 0;
+    padding: 1.2rem 1.5rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+
+  .callout {
+    background: var(--accent-dim);
+    border: 1px solid var(--border-accent);
+  }
+
+  .reader-guide {
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+  }
+
+  .offramp {
+    background: rgba(127, 191, 127, 0.08);
+    border: 1px solid rgba(127, 191, 127, 0.25);
+  }
+
+  .advanced-note {
+    background: rgba(91, 143, 212, 0.10);
+    border: 1px solid rgba(91, 143, 212, 0.25);
+  }
+
+  .callout-title, .reader-guide-title, .offramp-title, .advanced-title {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .callout-title, .reader-guide-title { color: var(--accent); }
+  .offramp-title { color: var(--green); }
+  .advanced-title { color: var(--blue); }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 3rem 0;
+  }
+
+  .toc {
+    margin: 2rem 0 3rem;
+    padding: 1.5rem 2rem;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .toc-title {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: toc-counter;
+  }
+  .toc li {
+    counter-increment: toc-counter;
+    margin-bottom: 0.5rem;
+    font-size: 0.92rem;
+  }
+  .toc li::before {
+    content: counter(toc-counter, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    margin-right: 0.8rem;
+  }
+  .toc a {
+    color: var(--text);
+    transition: color 0.2s;
+  }
+  .toc a:hover { color: var(--accent); text-decoration: none; }
+
+  .structure-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin: 2rem 0;
+  }
+
+  .structure-card {
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.1rem 1.25rem;
+  }
+
+  .structure-card h4 {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .structure-card p {
+    margin-bottom: 0;
+    font-size: 0.94rem;
+  }
+
+  .numbered-thesis {
+    margin: 1.5rem 0;
+    padding-left: 1.2rem;
+  }
+
+  .numbered-thesis li {
+    margin-bottom: 0.85rem;
+  }
+
+  footer {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+  }
+  footer a { color: var(--accent); }
+
+  @media (max-width: 650px) {
+    body { font-size: 16px; }
+    main { padding: 2rem 1rem 3rem; }
+    blockquote { padding: 1rem 1.2rem; }
+    .hero { padding: 4rem 1.2rem 3rem; }
+    .structure-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-label">McMurmerings — Metaphysics</div>
+  <h1>Elements of Subjective Formalism</h1>
+  <div class="subtitle">On observation, convention, geometry, and what relativity changed</div>
+  <div class="meta">Lee McCulloch-James &middot; 8 Jun 2019</div>
+</header>
+
+<main>
+
+<div class="reader-guide">
+  <div class="reader-guide-title">Reader guide</div>
+  <p>This essay is designed to be read at different depths.</p>
+  <ul>
+    <li><strong>Year 10 / Year 11:</strong> sections 1&ndash;4</li>
+    <li><strong>Diploma / IB / A-level:</strong> continue to sections 5&ndash;8</li>
+    <li><strong>First-year undergraduate:</strong> read the whole piece</li>
+  </ul>
+</div>
+
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#seen-assumed">Why science separates what is seen from what is assumed</a></li>
+    <li><a href="#kant-lp">From Kant to Logical Positivism</a></li>
+    <li><a href="#newton">Newton’s world: what was thought absolute</a></li>
+    <li><a href="#sr">Einstein’s first move: no absolute rest</a></li>
+    <li><a href="#gr">Einstein’s second move: gravity and geometry</a></li>
+    <li><a href="#offramp-relativity">Off-ramp: what relativity really changed</a></li>
+    <li><a href="#objective-geometry">What is objective in a geometrical theory?</a></li>
+    <li><a href="#klein">Klein’s ladder of structures</a></li>
+    <li><a href="#coordinates">Why coordinates can be arbitrary without reality being arbitrary</a></li>
+    <li><a href="#mach">Mach, acceleration, and what relativity did not abolish</a></li>
+    <li><a href="#poincare">Poincaré and the convenience of geometry</a></li>
+    <li><a href="#subjective-formalism">Subjective formalism: a concluding proposal</a></li>
+    <li><a href="#references">References</a></li>
+  </ol>
+</nav>
+
+<section id="seen-assumed">
+  <h2>Why science separates what is seen from what is assumed</h2>
+
+  <p>A scientific theory does two jobs at once. It tells us what we observe, but it also gives us a framework for organising those observations. The trouble is that these two jobs are easy to confuse.</p>
+
+  <p>We may begin with clocks, rods, trajectories, light signals and measurements, and then quietly slip into talking about invisible structures as though they were directly given. Much of modern philosophy of science can be read as an attempt to keep those two levels apart: what is observed, and what is added in order to describe, predict and unify what is observed.</p>
+
+  <p>That tension matters especially when a theory talks about space, time and motion. Are these things directly discovered, or are some of them part of the conceptual scaffolding by which discoveries are made intelligible?</p>
+
+  <div class="callout">
+    <div class="callout-title">Starting point</div>
+    Science does not only record facts. It also chooses ways of organising facts.
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="kant-lp">
+  <h2>From Kant to Logical Positivism</h2>
+
+  <p>Kant held that knowledge has both <em>content</em> and <em>form</em>. Content comes from experience. Form comes from the structures through which the mind organises that experience.</p>
+
+  <p>Later thinkers, including Hume, Mach and the Logical Positivists, sharpened suspicion toward claims that seemed to go beyond observation. They wanted science to distinguish more carefully between factual statements and the definitions, conventions or frameworks used to organise those facts.</p>
+
+  <p>For Kant, some formal elements of knowledge had a special necessity. They were not mere conveniences. For many Logical Positivists, by contrast, formal elements looked more like conventions: useful, perhaps indispensable, but not sacred.</p>
+
+  <blockquote>
+    [Of the Principle of Inertia], in being confirmed in some particular cases, [it] may be extended fearlessly to the most general cases [and so] can neither be confirmed nor contradicted by experiment.
+    <span class="bq-attr">Henri Poincaré, <em>Science and Hypothesis</em></span>
+  </blockquote>
+
+  <p>Poincaré’s remark points toward a central issue. Some principles seem to function less like ordinary empirical discoveries and more like organising rules that shape what counts as a meaningful physical description at all.</p>
+
+  <div class="offramp">
+    <div class="offramp-title">Off-ramp A</div>
+    <p>You can stop here and keep the philosophical core. Science may distinguish between what is observed and the frameworks used to organise what is observed. Some formal elements may be better treated as choices of description than as things directly read off reality.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="newton">
+  <h2>Newton’s world: what was thought absolute</h2>
+
+  <p>In Newtonian mechanics, the world appears to have a firm stage. Bodies move, but space itself seems fixed. Rest, position, velocity and acceleration are all described against this background.</p>
+
+  <p>Yet even here there is an asymmetry. Absolute position and absolute velocity are difficult to detect directly. But absolute acceleration and rotation seem to leave marks on bodies. A spinning bucket, for example, does not merely look different from one point of view; it behaves differently. Centrifugal effects seem to tell us that some forms of motion matter physically.</p>
+
+  <p>This creates a problem. If all inertial frames yield the same equations of motion, then Newton’s laws do not tell us which inertial frame we are “really” in. We can write the Galilean transformation as</p>
+
+  $$
+  x' = x - vt
+  $$
+
+  <p>and the basic form of the equations survives. That is powerful, but also philosophically awkward. The laws work equally well in many frames, so what becomes of the idea of one uniquely privileged standpoint?</p>
+
+  <p>Newton’s law</p>
+
+  $$
+  \mathbf{F} = m\mathbf{a}
+  $$
+
+  <p>therefore cuts two ways. It seems to suggest an absolute notion of acceleration, but it also reveals how difficult it is to identify any absolute state of rest or absolute velocity.</p>
+</section>
+
+<hr class="divider">
+
+<section id="sr">
+  <h2>Einstein’s first move: no absolute rest</h2>
+
+  <p>Einstein’s Special Relativity took aim at some of the old Newtonian absolutes. It rejected the idea that there is a physically meaningful absolute rest frame or absolute velocity. Systems moving uniformly relative to one another are to be treated as equivalent.</p>
+
+  <blockquote>
+    The observable phenomena here depends on only the relative motion of the conductor and the magnet, whereas the customary view draws a sharp distinction between the two cases in which one or the other of the two bodies is in motion.
+    <span class="bq-attr">Albert Einstein, <em>On the Electrodynamics of Moving Bodies</em></span>
+  </blockquote>
+
+  <p>Einstein’s complaint was simple but devastating. If the observable outcome depends only on relative motion, then a theory that treats one body as “really moving” and the other as “really at rest” is adding a distinction not demanded by experience.</p>
+
+  <p>Special Relativity therefore removes absolute rest and absolute uniform motion from physics. But it does not remove everything. Accelerated motion still has a special status. So the old asymmetry is reduced, not erased.</p>
+</section>
+
+<hr class="divider">
+
+<section id="gr">
+  <h2>Einstein’s second move: gravity and geometry</h2>
+
+  <p>General Relativity goes further. Instead of treating gravity as an ordinary force acting in a fixed background space, it ties gravitation to the geometry of spacetime itself.</p>
+
+  <p>The arena is no longer Newton’s rigid stage. It is a Riemannian, or more precisely pseudo-Riemannian, manifold in which the geometry is dynamical. Space and time are not merely where events happen; their structure is part of the physical story.</p>
+
+  <p>The principle of equivalence plays a central role here. Locally, the effects of gravitation can be transformed away in a freely falling frame. This is one reason General Relativity seems, at first glance, deeply sympathetic to the Logical Positivist dislike of unobservable absolute structures.</p>
+
+  <p>And yet the story is not quite so simple. General Relativity removes some non-observable metaphysical notions, such as absolute simultaneity and absolute rest, but it does not abolish all distinctions between inertial and non-inertial motion. It relocates them within a richer geometrical picture.</p>
+</section>
+
+<hr class="divider">
+
+<section id="offramp-relativity">
+  <h2>Off-ramp: what relativity really changed</h2>
+
+  <div class="offramp">
+    <div class="offramp-title">Off-ramp B</div>
+    <p>You can stop here and keep the relativity core. Special Relativity removes absolute rest and absolute velocity. General Relativity goes further by tying gravity to geometry, but it does not make every distinction between kinds of motion disappear.</p>
+  </div>
+
+  <p>The important change is not that “everything became relative” in the everyday sense. Rather, the deep change is that some structures once thought fixed and objective are now treated as dependent on the formal framework of description, while objectivity shifts toward what remains invariant across admissible descriptions.</p>
+</section>
+
+<hr class="divider">
+
+<section id="objective-geometry">
+  <h2>What is objective in a geometrical theory?</h2>
+
+  <p>Once geometry becomes part of physics, a new question appears. If different coordinate systems can be used, what remains objective?</p>
+
+  <p>The natural answer is: not the coordinate labels themselves, but the features that remain unchanged when we transform between admissible descriptions. Objectivity shifts from a preferred picture to what survives across pictures.</p>
+
+  <p>This is where the essay’s title begins to make sense. The <em>formalism</em> may be partly chosen, but not everything inside it is arbitrary. What matters physically is the invariant content carried through those choices.</p>
+
+  <div class="callout">
+    <div class="callout-title">Key idea</div>
+    In modern geometry-based physics, coordinates may be conventional while invariants are objective.
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="klein">
+  <h2>Klein’s ladder of structures</h2>
+
+  <p>Felix Klein encouraged mathematicians to understand geometries through the transformations that preserve their essential features. Instead of asking only “What shape is space?”, we may ask “What counts as the same under a given class of transformations?”</p>
+
+  <p>That gives us a hierarchy of structures. Each preserves less or more.</p>
+
+  <div class="structure-grid">
+    <div class="structure-card">
+      <h4>Metric structure</h4>
+      <p>A metric tensor \(g\) preserves lengths and angles in the strictest sense. It allows us to speak of interval length, curvature, and whether the angles in a triangle behave as Euclidean geometry suggests.</p>
+    </div>
+    <div class="structure-card">
+      <h4>Affine structure</h4>
+      <p>Affine structure preserves straightness and parallel transport more generally than metric structure. Roughly, it keeps track of which curves count as straight, even when exact lengths are ignored.</p>
+    </div>
+    <div class="structure-card">
+      <h4>Conformal structure</h4>
+      <p>Conformal structure preserves angles but not necessarily lengths. Two metrics related by a scale factor may differ in size while still agreeing on angle relations.</p>
+    </div>
+    <div class="structure-card">
+      <h4>Topological structure</h4>
+      <p>At the broadest level, topology preserves only continuity, connectedness and nearness. Coincidence and neighbourhood survive, even when length and angle do not.</p>
+    </div>
+  </div>
+
+  <p>In this light, a geometry is not just a picture. It is a rule about what transformations we allow and what features endure under them.</p>
+
+  <div class="offramp">
+    <div class="offramp-title">Off-ramp C</div>
+    <p>You can stop here and keep the geometrical core. Coordinates may be chosen freely, but not everything is arbitrary. What is objective is the invariant structure preserved across admissible descriptions.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="coordinates">
+  <h2>Why coordinates can be arbitrary without reality being arbitrary</h2>
+
+  <p>General Relativity allows a very broad freedom in coordinate choice. This can seem alarming at first. If one may choose coordinates “arbitrarily,” does that mean physical reality is subjective or conventional all the way down?</p>
+
+  <p>No. What is arbitrary is the local descriptive scheme, not the invariant relations among events. A manifold may admit many coordinate charts, but the physically meaningful content lies in what is preserved across them.</p>
+
+  <p>That is why one can say, with only slight exaggeration, that the objective content of General Relativity is not any one coordinate grid but the invariant class of admissible coordinate descriptions and the structures they preserve.</p>
+
+  <p>This yields a striking reversal of the Kantian picture. For Kant, formal elements of knowledge were among the most stable and objective. In General Relativity, by contrast, some of the formal elements seem flexible, local and chosen, while objectivity migrates to the invariants that remain when those choices vary.</p>
+
+  <div class="advanced-note">
+    <div class="advanced-title">Advanced note</div>
+    <p>This is one way to understand the phrase <em>subjective formalism</em>: the formal presentation may vary with admissible choices, but the theory’s physical content is carried by invariant relations rather than by any single formal dress.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="mach">
+  <h2>Mach, acceleration, and what relativity did not abolish</h2>
+
+  <p>Mach’s challenge to Newton was that inertial effects, such as centrifugal distortion, should perhaps not be explained by rotation relative to absolute space, but by rotation relative to the total matter distribution of the universe.</p>
+
+  <p>That thought remains philosophically potent because it highlights a limit in simple slogans about relativity. Not every kind of motion becomes equally meaningless. Acceleration and rotation still seem to matter physically.</p>
+
+  <p>If the acceleration \(\mathbf{a}\) in Newton’s law is interpreted as merely relative acceleration between bodies, then extra terms appear whenever the frame is non-inertial: centrifugal and Coriolis effects, for example. This suggests that not all reference frames are on an equal footing in the same way.</p>
+
+  <p>So we may summarise the older absolutist picture like this:</p>
+
+  <ul>
+    <li><strong>Absolute position and absolute velocity:</strong> hard to defend physically.</li>
+    <li><strong>Absolute acceleration and rotation:</strong> harder to dismiss, because they seem tied to observable effects.</li>
+  </ul>
+
+  <p>General Relativity softens but does not simply erase this issue. It replaces the old flat-space distinction with a more subtle interplay between local inertial structure and general curved spacetime structure.</p>
+</section>
+
+<hr class="divider">
+
+<section id="poincare">
+  <h2>Poincaré and the convenience of geometry</h2>
+
+  <p>Poincaré pushed the conventionalist line further. He argued that geometry may not be uniquely forced upon us by experience. Different geometrical descriptions may be empirically equivalent provided the rest of the theory is adjusted accordingly.</p>
+
+  <p>His famous style of argument compares two possible world pictures:</p>
+
+  <ol class="numbered-thesis">
+    <li>A finite Euclidean world in which physical forces distort rods and clocks.</li>
+    <li>An infinite non-Euclidean world in which there is no such distorting force, because the geometry itself absorbs the effect.</li>
+  </ol>
+
+  <p>If both descriptions save the phenomena, then the choice between them may appear to be one of convenience rather than discovery of one uniquely compulsory geometry.</p>
+
+  <p>That thought carries over into gravitation. One may describe gravity in two broad ways:</p>
+
+  <ul>
+    <li>as motion in a flat spacetime disturbed by a genuine gravitational force, or</li>
+    <li>as motion along geodesics in curved spacetime, where gravity is not a force in the Newtonian sense but an aspect of geometry.</li>
+  </ul>
+
+  <blockquote>
+    If a system of bodies is at A at the time \(t_0\), and at B at the time \(t_1\), it always passes from the first position to the second by such a path that the mean value of the difference between kinetic and potential energies in the interval of time which separates the two epochs is a minimum.
+    <span class="bq-attr">Poincaré summarising Hamilton’s principle</span>
+  </blockquote>
+
+  <p>Einstein effectively “geometrises” this style of reasoning. In General Relativity, free particles follow geodesics: not because a force pushes them off an otherwise straight path, but because the geometrical structure defines what counts as free motion in the first place.</p>
+
+  <p>Still, Poincaré’s challenge remains. Geometry may be less a matter of direct revelation than of the scale, convenience and explanatory economy with which we choose to describe the world.</p>
+</section>
+
+<hr class="divider">
+
+<section id="subjective-formalism">
+  <h2>Subjective formalism: a concluding proposal</h2>
+
+  <p>We may now state the proposal more clearly. The history from Newton through Einstein suggests that the formal side of physical theory is neither wholly objective in the old Kantian sense nor wholly arbitrary in the trivial sense.</p>
+
+  <p>What has changed is where objectivity is located.</p>
+
+  <p>In a Newtonian picture, one is tempted to identify objectivity with the fixed framework itself: absolute space, absolute time, privileged inertial structure. In General Relativity, that temptation weakens. Coordinate systems can be chosen freely. Different formalisms may represent the same physical content. What remains objective is the invariant structure that survives admissible transformations.</p>
+
+  <p>That is why the phrase <em>subjective formalism</em> is useful. It does not mean that reality is private, whimsical or merely mental. It means that some of the formal means by which reality is represented are chosen, conventional or framework-relative, while the objective core lies in invariant relations preserved across those formal choices.</p>
+
+  <p>One could summarise the essay’s main claims as follows:</p>
+
+  <ol class="numbered-thesis">
+    <li>Relativity weakens the older idea that one fixed formal framework is given a priori as the unique structure of physical knowledge.</li>
+    <li>General Relativity allows wide coordinate freedom without collapsing into subjectivism, because its objective content lies in invariants.</li>
+    <li>Poincaré, Mach and later critics help reveal that geometrical description often contains an element of choice, convenience and scale dependence.</li>
+    <li>Modern physical objectivity is therefore less about one privileged representation and more about what survives across representations.</li>
+  </ol>
+
+  <p>In that sense, General Relativity offers a twist on Kantian formalism. The formal elements of knowledge are no longer the most rigid part of the picture. They are, to a notable extent, flexible. What is most stable is not the formal surface, but the invariant structure beneath its many admissible expressions.</p>
+</section>
+
+<hr class="divider">
+
+<section id="references">
+  <h2>References</h2>
+  <p>Henri Poincaré, <em>Science and Hypothesis</em>, Dover, 1952.</p>
+  <p>Michael Friedman, <em>Foundations of Space-Time Theories</em>, Princeton Legacy Library, 1983.</p>
+  <p>Albert Einstein, <em>On the Electrodynamics of Moving Bodies</em>.</p>
+</section>
+
+</main>
+
+<footer>
+  <p><strong style="color: var(--accent);">McMurmerings</strong> &#8212; Lee McCulloch-James</p>
+  <p>Originally drafted June 2019.</p>
+</footer>
+
+</body>
+</html>
